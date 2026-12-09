@@ -55,7 +55,7 @@ export function InsightGrid() {
 }
 
 export function PageHeading({ label, title, children }) {
-  return <section className="page-heading"><div className="shell"><p className="eyebrow">{label}</p><h1>{title}</h1><p className="lead">{children}</p></div></section>;
+  return <section className="page-heading"><Image className="page-heading-image" src={publicPath('/hero-studio.webp')} alt="" fill preload sizes="100vw" /><div className="page-heading-shade" /><div className="page-heading-content"><div><p className="sb-label">{label}</p><h1>{title}</h1></div><div className="page-heading-action"><p className="lead">{children}</p><Link href="/contact" className="sb-pill">Start a project<span aria-hidden="true">↗</span></Link></div></div></section>;
 }
 
 export function ContactBanner({ booking = false }) {
@@ -91,16 +91,18 @@ export function ContactBanner({ booking = false }) {
 
 export function Footer() {
   return (
-    <footer className="site-footer">
-      <div className="shell">
-        <div className="footer-main flex flex-wrap items-start justify-between gap-8">
+    <footer className="sb-footer">
+      <div className="sb-booking sb-container">
+        <div><h2>Let’s build what’s next.</h2><Link href="/contact" className="sb-pill">Start a project<span aria-hidden="true">↗</span></Link></div>
+        <div className="sb-booking-card"><div className="sb-booking-avatars" aria-hidden="true"><span>GP</span>+<span>You</span></div><h3>Talk to our team</h3><p>Tell us what you’re building.</p><Link href="/contact">Start a conversation <span aria-hidden="true">↗</span></Link></div>
+      </div>
+      <div className="sb-footer-panel">
+        <div className="sb-footer-main">
           <div><Brand /><p>Building intelligent digital systems for ambitious businesses.</p></div>
-          <nav aria-label="Footer" className="flex flex-wrap gap-4">
-            <Link href="/work">Work</Link><Link href="/services">Services</Link><Link href="/about">About</Link><Link href="/capabilities">Capabilities</Link><Link href="/insights">Insights</Link><Link href="/contact">Contact</Link>
-          </nav>
-          <div className="footer-contact"><p><a href={`mailto:${contactEmail}`}>{contactEmail}</a></p><p><a href="tel:+9779810185998">{contactPhone}</a> · Kathmandu, Nepal</p></div>
+          <div><h3>Pages</h3><nav aria-label="Footer"><Link href="/">Home</Link><Link href="/about">About us</Link><Link href="/services">Services</Link><Link href="/work">Selected work</Link><Link href="/capabilities">Capabilities</Link><Link href="/insights">Insights</Link><Link href="/contact">Contact us</Link><Link href="/contact#estimate">Project estimate</Link></nav></div>
+          <div className="sb-footer-contact"><h3>Get in touch</h3><p><a href={`mailto:${contactEmail}`}>{contactEmail}</a></p><p><a href="tel:+9779810185998">{contactPhone}</a></p><p>Kathmandu, Nepal</p><div><a href="https://www.instagram.com/gorkhapulse">Instagram</a><a href="https://www.linkedin.com/company/gorkhapulse">LinkedIn</a><a href={whatsappUrl}>WhatsApp</a></div></div>
         </div>
-        <div className="footer-bottom"><p>© 2026 GorkhaPulse Tech. All rights reserved.</p><nav className="flex flex-wrap gap-4" aria-label="Social media"><a href="https://www.instagram.com/gorkhapulse">Instagram</a><a href="https://www.linkedin.com/company/gorkhapulse">LinkedIn</a><a href="https://www.facebook.com/gorkhapulse">Facebook</a><a href={whatsappUrl}>WhatsApp</a></nav></div>
+        <div className="sb-footer-bottom"><p>© 2026 GorkhaPulse Tech. All rights reserved.</p><p>Based in Nepal. Building globally.</p></div>
       </div>
     </footer>
   );

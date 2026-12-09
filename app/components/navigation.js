@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { audiences, featuredWork, services } from '../content';
+import { audiences, featuredWork, services, whatsappUrl } from '../content';
 import { publicPath } from '../public-path';
 import Icon from './line-icon';
 
@@ -13,10 +13,10 @@ const navigation = [
   { id: 'industries', label: 'Industries', title: 'Explore our sector experience', intro: 'See how we have built websites, software, and automation across different sectors.', overview: '/work', overviewLabel: 'View selected work', items: featuredWork.map(({ id, category }) => ({ href: `/work#${id}`, label: category === 'Services' ? 'Service marketplaces' : category, icon: id })) },
   { id: 'services', label: 'Services', title: 'Technology, from strategy to launch', intro: 'Find the right team for your website, software, or automation project.', overview: '/services', overviewLabel: 'All services', items: services.map(({ slug, name, icon }) => ({ href: `/services/${slug}`, label: name, icon })) },
   { id: 'company', label: 'Company', title: 'Get to know Gorkha Pulse', intro: 'Meet our studio in Kathmandu and explore our work.', overview: '/about', overviewLabel: 'About Gorkha Pulse', items: [
-    { href: '/#who-we-are', label: 'Who we are', icon: 'transformation' },
+    { href: '/about', label: 'Who we are', icon: 'transformation' },
     { href: '/#featured-work', label: 'Selected work', icon: 'software' },
     { href: '/capabilities', label: 'Capabilities', icon: 'product' },
-    { href: '/#estimate', label: 'Project estimate', icon: 'growth' },
+    { href: '/contact#estimate', label: 'Project estimate', icon: 'growth' },
     { href: '/#faq', label: 'Project questions', icon: 'help' },
     { href: '/contact', label: 'Contact', icon: 'contact' },
   ] },
@@ -78,6 +78,7 @@ export function Navigation() {
     <header ref={header} className="site-header">
       <div className="shell header-inner">
         <div className="header-brand"><Brand /></div>
+        <a className="mobile-whatsapp" href={whatsappUrl} aria-label="Chat on WhatsApp"><Icon name="chat" size={22} /></a>
         <button ref={toggle} type="button" className="menu-toggle" aria-expanded={open} aria-controls="main-navigation" onClick={() => open ? closeNavigation() : setOpen(true)}>
           {open ? 'Close' : 'Menu'} <span aria-hidden="true">{open ? '×' : '+'}</span>
         </button>

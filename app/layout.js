@@ -1,5 +1,6 @@
 import 'lenis/dist/lenis.css';
 import './globals.css';
+import './scale.css';
 import { Navigation } from './components/navigation';
 import { Footer } from './components/site';
 import SmoothScroll from './components/smooth-scroll';
@@ -10,7 +11,7 @@ export const metadata = {
   description: 'GorkhaPulse Tech builds websites, custom software, and AI automation for businesses from Kathmandu, Nepal.',
 };
 
-export const viewport = { themeColor: '#07122e' };
+export const viewport = { themeColor: '#171617' };
 
 export default function RootLayout({ children }) {
   return (

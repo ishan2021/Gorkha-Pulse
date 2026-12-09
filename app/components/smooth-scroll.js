@@ -11,7 +11,12 @@ export default function SmoothScroll() {
     const media = gsap.matchMedia();
 
     media.add('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
-      const lenis = new Lenis({ lerp: 0.14, stopInertiaOnNavigate: true });
+      const lenis = new Lenis({
+        lerp: 0.075,
+        wheelMultiplier: 0.9,
+        anchors: { offset: -86 },
+        stopInertiaOnNavigate: true,
+      });
       const update = (time) => lenis.raf(time * 1000);
       lenis.on('scroll', ScrollTrigger.update);
       gsap.ticker.add(update);
