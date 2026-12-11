@@ -20,7 +20,16 @@ const delivery = [
   ['Launch', 'Ship a working product, with the documentation and support your team needs.', 'send'],
   ['Growth', 'Improve search, campaigns and the product once it is live and measurable.', 'growth'],
 ];
-const comparison = ['Getting started', 'Seniority', 'Design, code & AI', 'Pricing', 'Communication', 'Flexibility', 'Built to scale', 'Long-term ownership'];
+const workingTogether = [
+  'Getting started',
+  'Seniority',
+  'Design, code & AI',
+  'Pricing',
+  'Communication',
+  'Flexibility',
+  'Built to scale',
+  'Long-term ownership',
+];
 const quotes = [
   ['They understood the business before they wrote a single line of code. The platform we shipped still holds up two years on.', 'Satish Prasad Bhatt', 'Chairperson · GEMS Investment'],
   ['One team from strategy to launch meant nothing got lost in translation. Fast, clear, and genuinely invested in the outcome.', 'Dashrath Singh Saud', 'CEO · Gantabya Foundation'],
@@ -39,7 +48,12 @@ export default function ScaleHome() {
     <section className="sb-audience sb-container" id="who-we-build-for"><Heading label="Who we build for" title="Built around the work you do.">From reaching new customers to improving internal operations, we build around what your business needs next.</Heading><div className="sb-audience-cards">{audiences.map((a, i) => <article className={`sb-audience-card sb-audience-${i}`} key={a.id} id={a.id}><div className="sb-audience-image"><Image src={publicPath(a.image)} alt="" fill sizes="(max-width: 1023px) 90vw, 388px" /></div><div className="sb-audience-copy"><p className="sb-label">{['Growing businesses', 'Product teams', 'Operations teams'][i]}</p><h3>{a.name}</h3><p>{a.summary}</p><Pill href={a.href} plain>{['Website solutions', 'Software solutions', 'AI & automation'][i]}</Pill></div></article>)}</div></section>
     <section className="sb-dark" id="our-works">
       <div className="sb-delivery sb-container" id="process"><Heading label="How we deliver" title="One team. From idea to impact.">Strategy, design, engineering, AI and growth. Connected from the first business question to a shipped, maintained product.</Heading><ol>{delivery.map(([title, detail, icon]) => <li key={title} data-sb-delivery><span className="sb-delivery-icon"><Icon name={icon} size={28} /></span><div><h3>{title}</h3><p>{detail}</p></div></li>)}</ol></div>
-      <div className="sb-comparison sb-container" id="why"><Heading label="Why GorkhaPulse" title="Why teams build with us and stay.">Business-focused technology. Strategy and execution, one team. Custom systems built around the people who use them.</Heading><div className="sb-comparison-scroll" tabIndex={0} role="region" aria-label="Compare delivery approaches"><table><caption className="sr-only">GorkhaPulse compared with other delivery approaches</caption><thead><tr><th scope="col"><span className="sr-only">Capability</span></th>{['GorkhaPulse Tech', 'Freelancers', 'Traditional agency', 'In-house team'].map(name => <th scope="col" key={name}>{name}</th>)}</tr></thead><tbody>{comparison.map((name, i) => <tr key={name}><th scope="row">{name}</th>{[true, i === 0 || i === 5, false, i === 1 || i === 4 || i === 7].map((yes, col) => <td key={col}><span className={yes ? 'sb-yes' : 'sb-no'} aria-label={yes ? 'Included' : 'Varies by provider'}>{yes ? '✓' : '×'}</span></td>)}</tr>)}</tbody></table></div><p className="sb-comparison-note">A guide to our approach; individual providers and engagements vary.</p></div>
+      <div className="sb-why sb-container" id="why">
+        <Heading label="Why GorkhaPulse" title="Why teams build with us and stay.">Business-focused technology. Strategy and execution, one team. Custom systems built around the people who use them.</Heading>
+        <ul className="sb-why-grid" role="list">
+          {workingTogether.map(topic => <li key={topic}>{topic}</li>)}
+        </ul>
+      </div>
       <div className="sb-work-stack" id="featured-work">{featuredWork.map((work, i) => <article className="sb-work" key={work.id} style={{ '--work-order': i }}><Image src={publicPath(work.image || '/hero-studio.webp')} alt="" fill sizes="100vw" className="sb-work-backdrop" /><div className="sb-work-inner sb-container"><div className="sb-work-copy"><p className="sb-label">Our work</p><h2>{work.name}</h2><p>{work.summary}</p><Link href={`/work#${work.id}`} className="sb-work-link">View full project <span aria-hidden="true">↗</span></Link></div><div className="sb-work-image"><Image src={publicPath(work.image || '/hero-studio.webp')} alt={`${work.name} project`} fill sizes="(max-width: 767px) 90vw, 55vw" /></div></div></article>)}</div>
     </section>
     <section className="sb-results sb-container"><Heading label="Our studio" title="Eight disciplines. One team.">A multidisciplinary studio pairing sharp strategy with serious engineering, rooted in Nepal and building globally.</Heading><dl>{[['50+', 'Projects shipped'], ['8', 'Disciplines'], ['6', 'AI services'], ['1', 'Connected team']].map(([amount, label]) => <div key={label}><dd data-sb-count>{amount}</dd><dt>{label}</dt></div>)}</dl></section>
