@@ -1,9 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { contactEmail } from '../content';
 
-export default function InquiryForm() {
+export default function InquiryForm({ labels, contactEmail }) {
   const [draft, setDraft] = useState('');
 
   function openDraft(event) {
@@ -24,14 +23,14 @@ export default function InquiryForm() {
 
   return (
     <form className="inquiry-form" onSubmit={openDraft}>
-      <label className="inquiry-wide">Project title<input name="title" required maxLength={150} /></label>
-      <label>Full name<input name="name" autoComplete="name" required maxLength={120} /></label>
-      <label>Email address<input name="email" type="email" autoComplete="email" required maxLength={254} /></label>
-      <label>Phone (optional)<input name="phone" type="tel" autoComplete="tel" maxLength={50} /></label>
-      <label>Budget range (optional)<input name="budget" maxLength={100} /></label>
-      <label className="inquiry-wide">Tell us about the project<textarea name="message" required rows={4} maxLength={1600} /></label>
-      <button className="nav-action" type="submit">Open email draft<span aria-hidden="true">↗</span></button>
-      {draft && <p className="inquiry-wide" role="status">Review and send the message in your email app. <a className="text-link" href={draft}>Open the draft again</a></p>}
+      <label className="inquiry-wide">{labels.title}<input name="title" required maxLength={150} /></label>
+      <label>{labels.name}<input name="name" autoComplete="name" required maxLength={120} /></label>
+      <label>{labels.email}<input name="email" type="email" autoComplete="email" required maxLength={254} /></label>
+      <label>{labels.phone}<input name="phone" type="tel" autoComplete="tel" maxLength={50} /></label>
+      <label>{labels.budget}<input name="budget" maxLength={100} /></label>
+      <label className="inquiry-wide">{labels.message}<textarea name="message" required rows={4} maxLength={1600} /></label>
+      <button className="nav-action" type="submit">{labels.submit}<span aria-hidden="true">↗</span></button>
+      {draft && <p className="inquiry-wide" role="status">{labels.draftExplanation} <a className="text-link" href={draft}>{labels.draftLink}</a></p>}
     </form>
   );
 }

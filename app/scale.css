@@ -8,6 +8,10 @@
 body { background: #fff; color: #1b1c1c; font-family: Onest, Arial, sans-serif; }
 html { scroll-padding-top: 86px; }
 .site-header { z-index: 100; border-bottom: 0; box-shadow: none; border-radius: 0 0 24px 24px; }
+.site-header:has(.nav-trigger[aria-expanded='true'], .menu-toggle[aria-expanded='true']) { border-radius: 0; }
+@media (hover: hover) {
+  .site-header:hover { border-radius: 0; }
+}
 :root { --header-hero-gutter: clamp(28px, 5vw, 76px); }
 .site-header .shell { width: calc(100% - 2 * var(--header-hero-gutter)); }
 .header-inner { gap: 26px; min-height: 66px; }
@@ -17,12 +21,11 @@ html { scroll-padding-top: 86px; }
 }
 .brand { font-size: 18px; letter-spacing: -.4px; font-weight: 600; gap: 7px; color: #1b1c1c; }
 .brand-mark { width: 34px; height: 34px; }
-.brand-tech { font-family: Spectral, Georgia, serif; font-style: italic; font-weight: 500; color: inherit; }
+.brand-tech { font-weight: 500; color: #6136d8; }
 .site-header .brand { font-weight: 700; }
-.site-header .brand-tech { font-family: inherit; font-style: normal; color: #6136d8; }
 @supports (background-clip: text) {
   @media (forced-colors: none) {
-    .site-header .brand-tech {
+    .brand-tech {
       background-image: linear-gradient(105deg, #8a35ff, var(--blue));
       background-clip: text;
       color: transparent;
@@ -277,8 +280,25 @@ html { scroll-padding-top: 86px; }
 .sb-footer .sb-booking-card h3 { font-size: 36px; margin-bottom: 8px; }
 .sb-footer nav a, .sb-footer-contact a { color: #4f4f4f; font-size: 18px; line-height: 1.6; }
 .sb-footer-contact p { margin-bottom: 14px; }
-.sb-footer-contact > div { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
-.sb-footer-contact > div a { font-size: 14px; color: #551fa2; }
+.sb-footer-socials { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+.sb-footer-socials a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #e6deef;
+  border-radius: 50%;
+  background: #fff;
+  color: #551fa2;
+}
+.sb-footer-socials a:focus-visible { background: #551fa2; color: #fff; }
+@media (hover: hover) {
+  .sb-footer-socials a:hover { background: #551fa2; color: #fff; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sb-footer-socials a { transition: background-color .2s ease, color .2s ease, transform .2s ease; }
+  .sb-footer-socials a:hover { transform: translateY(-3px); }
+}
 .sb-footer-bottom { border-top: 1px solid #d1d1d1; padding-top: 48px; display: flex; justify-content: space-between; gap: 24px; color: #4f4f4f; font-size: 18px; }
 .sb-footer-bottom p { margin: 0; }
 @media (max-width: 1200px) {

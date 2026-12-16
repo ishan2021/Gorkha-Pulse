@@ -3,10 +3,9 @@ import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { publicPath } from '../public-path';
-const images = ['/audience-businesses.webp', '/audience-product-teams.webp', '/audience-operations.webp', '/hero-studio.webp'];
 const scrollSpeed = 40; // CSS pixels per second.
 
-export default function ServiceRail({ services }) {
+export default function ServiceRail({ services, action, chip }) {
   const rail = useRef(null);
 
   useEffect(() => {
@@ -113,12 +112,12 @@ export default function ServiceRail({ services }) {
               <h3>{service.examples.slice(0, 2).join(' & ')}</h3>
               <p>{service.summary}</p>
               <Link href={`/services/${service.slug}`} tabIndex={duplicate ? -1 : undefined} onMouseDown={duplicate ? event => event.preventDefault() : undefined}>
-                Learn More <span aria-hidden="true">↗</span>
+                {action} <span aria-hidden="true">↗</span>
               </Link>
             </div>
             <div className="sb-service-image">
-              <Image src={publicPath(images[i % images.length])} alt="" fill sizes="(max-width: 767px) 85vw, 344px" />
-              <div className="sb-service-chip"><span>Built for your business</span><strong>{service.technologies[0]}</strong></div>
+              <Image src={publicPath(service.image)} alt="" fill sizes="(max-width: 767px) 85vw, 344px" />
+              <div className="sb-service-chip"><span>{chip}</span><strong>{service.technologies[0]}</strong></div>
             </div>
           </article>
         );

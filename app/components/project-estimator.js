@@ -2,16 +2,16 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-const steps = [
-  { name: 'What you need', heading: 'What are you building?', hint: 'Pick the closest match.', options: [['Website', 1, 1], ['Web app / portal', 2.2, 2.4], ['AI automation', 1.6, 1.8], ['AI product', 2.6, 3]] },
-  { name: 'Project scale', heading: 'How big is the scope?', hint: 'Consider how much of the business it touches.', options: [['Small', 1, 1], ['Medium', 1.7, 1.9], ['Large / multi-system', 2.6, 3.2]] },
-  { name: 'Features', heading: 'Anything extra?', hint: 'Select all that apply.', multiple: true, options: [['Brand & design system', 0.5, 0.5], ['Integrations', 0.4, 0.45], ['Ongoing support', 0.3, 0.35], ['Content & SEO', 0.45, 0.5]] },
-  { name: 'Timeline', heading: 'When do you need it live?', hint: 'A tighter timeline may need a larger team.', options: [['Flexible', 1, 1], ['Fixed date', 0.85, 1.15], ['As soon as possible', 0.7, 1.35]] },
+const stepDefinitions = [
+  { key: 'project', options: [['website', 1, 1], ['portal', 2.2, 2.4], ['automation', 1.6, 1.8], ['product', 2.6, 3]] },
+  { key: 'scale', options: [['small', 1, 1], ['medium', 1.7, 1.9], ['large', 2.6, 3.2]] },
+  { key: 'features', multiple: true, options: [['design', 0.5, 0.5], ['integrations', 0.4, 0.45], ['support', 0.3, 0.35], ['content', 0.45, 0.5]] },
+  { key: 'timeline', options: [['flexible', 1, 1], ['fixed', 0.85, 1.15], ['urgent', 0.7, 1.35]] },
 ];
 
 const defaults = [[0], [0], [], [0]];
 
-function estimateFor(choices) {
+function estimateFor(choices, steps, labels) {
   const selected = [0, 1, 3, 2].flatMap(index => choices[index].map(choice => ({ option: steps[index].options[choice], extra: steps[index].multiple })));
   let duration = 1;
   let cost = 1;
@@ -30,20 +30,25 @@ function estimateFor(choices) {
   return {
     summary: selected.map(({ option: [label], extra }) => extra ? `+ ${label}` : label).join(' · '),
     metrics: [
-      ['Weeks', `${weeks}–${weeks + Math.max(2, Math.round(0.5 * weeks))}`],
-      ['People on it', `${people}–${people + 1}`],
-      ['Indicative range', `$${investment}k–${Math.round(1.9 * investment)}k`],
+      [labels.weeks, `${weeks}–${weeks + Math.max(2, Math.round(0.5 * weeks))}`],
+      [labels.people, `${people}–${people + 1}`],
+      [labels.range, `$${investment}k–${Math.round(1.9 * investment)}k`],
     ],
   };
 }
 
-export default function ProjectEstimator() {
+export default function ProjectEstimator({ copy }) {
+  const steps = stepDefinitions.map(({ key, multiple, options }) => ({
+    ...copy[key],
+    multiple,
+    options: options.map(([option, ...weights]) => [copy[key].options[option], ...weights]),
+  }));
   const [index, setIndex] = useState(0);
   const [choices, setChoices] = useState(defaults);
   const heading = useRef(null);
   const focusNext = useRef(false);
   const step = steps[index];
-  const result = step ? null : estimateFor(choices);
+  const result = step ? null : estimateFor(choices, steps, copy.result);
 
   useEffect(() => {
     if (focusNext.current) heading.current?.focus({ preventScroll: true });
@@ -66,11 +71,11 @@ export default function ProjectEstimator() {
   return (
     <div className="estimate-card">
       <header className="estimate-progress">
-        <p className="eyebrow">{step ? `Step ${index + 1} of ${steps.length} · ${step.name}` : 'Your indicative estimate'}</p>
+        <p className="eyebrow">{step ? `Step ${index + 1} of ${steps.length} · ${step.name}` : copy.result.label}</p>
         <progress value={Math.min(index + 1, steps.length)} max={steps.length} aria-label="Estimator progress" />
       </header>
       <div className="estimate-body">
-        <h3 tabIndex={-1} ref={heading}>{step ? step.heading : 'Indicative investment'}</h3>
+        <h3 tabIndex={-1} ref={heading}>{step ? step.heading : copy.result.title}</h3>
         {step ? (
           <>
             <p>{step.hint}</p>
@@ -88,16 +93,16 @@ export default function ProjectEstimator() {
           <>
             <p>{result.summary}</p>
             <dl className="estimate-metrics">{result.metrics.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
-            <p>Final scope, timeline and price come from a discovery call. Nepali clients can be quoted in NPR for the same scope.</p>
+            <p>{copy.result.description}</p>
           </>
         )}
       </div>
       <div className="estimate-controls">
-        <button className="estimate-back" type="button" disabled={index === 0} onClick={() => move(index - 1)}>Back</button>
+        <button className="estimate-back" type="button" disabled={index === 0} onClick={() => move(index - 1)}>{copy.buttons.back}</button>
         <button className="button button-small button-dark" type="button" onClick={() => {
           if (step) move(index + 1);
           else { setChoices(defaults); move(0); }
-        }}>{index < steps.length - 1 ? 'Continue' : step ? 'See estimate' : 'Start over'}</button>
+        }}>{index < steps.length - 1 ? copy.buttons.next : step ? copy.buttons.submit : copy.buttons.reset}</button>
       </div>
     </div>
   );

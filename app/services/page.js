@@ -1,15 +1,20 @@
 import { ContactBanner, PageHeading, ServiceGrid } from '../components/site';
 import { ServiceCatalog } from '../components/studio-sections';
 
-export const metadata = { title: 'Services', description: 'Explore all eight Gorkha Pulse disciplines across web, software, AI, transformation, marketing, search and design.' };
+import { getSection } from '../cms';
 
-export default function Services() {
+export async function generateMetadata() {
+  return (await getSection('servicesPage')).seo;
+}
+
+export default async function Services() {
+  const page = await getSection('servicesPage');
   return (
     <>
-      <PageHeading label="Services" title="What we build, and how.">Eight disciplines, one team, with strategy, design and engineering under one roof.</PageHeading>
+      <PageHeading {...page.heading} />
       <section className="section inner-section" aria-labelledby="catalog-title">
         <div className="shell">
-          <header className="section-heading"><h2 id="catalog-title">Capabilities, end to end.</h2><p>Explore each service’s deliverables and technologies, and where AI helps.</p></header>
+          <header className="section-heading"><h2 id="catalog-title">{page.catalog.title}</h2><p>{page.catalog.description}</p></header>
           <ServiceGrid />
           <ServiceCatalog />
         </div>

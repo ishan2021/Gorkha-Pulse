@@ -1,12 +1,17 @@
 import { ContactBanner, InsightGrid, PageHeading } from '../components/site';
 
-export const metadata = { title: 'Insights', description: 'Practical guides from Gorkha Pulse on websites, software, automation, and launch.' };
+import { getSection } from '../cms';
 
-export default function Insights() {
+export async function generateMetadata() {
+  return (await getSection('insightsPage')).seo;
+}
+
+export default async function Insights() {
+  const page = await getSection('insightsPage');
   return (
     <>
-      <PageHeading label="Insights" title="Plan your next digital project.">Short guides for businesses planning a website, software project, or AI workflow.</PageHeading>
-      <section className="section"><div className="shell"><h2 className="sr-only">Project guides</h2><InsightGrid /></div></section>
+      <PageHeading {...page.heading} />
+      <section className="section"><div className="shell"><h2 className="sr-only">{page.guidesTitle}</h2><InsightGrid /></div></section>
       <ContactBanner />
     </>
   );

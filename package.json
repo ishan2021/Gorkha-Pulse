@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "studio": "sanity dev --host localhost",
+    "cms:seed": "sanity exec scripts/seed-sanity.js --with-user-token"
   },
   "dependencies": {
     "gsap": "^3.13.0",
@@ -17,6 +19,8 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.0",
-    "tailwindcss": "^4.1.0"
+    "tailwindcss": "^4.1.0",
+    "sanity": "^6.28.2",
+    "styled-components": "^6.7.0"
   }
 }

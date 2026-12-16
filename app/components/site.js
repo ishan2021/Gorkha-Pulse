@@ -1,11 +1,25 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { contactEmail, contactPhone, featuredWork, insights, services, whatsappUrl } from '../content';
+import { siInstagram, siWhatsapp } from 'simple-icons';
+import { getEntries, getSection } from '../cms';
 import { publicPath } from '../public-path';
 import { Brand } from './navigation';
 import Icon from './line-icon';
 
-export function ServiceGrid() {
+function getSocialLinks(contact) {
+  return [
+  { name: 'Instagram', href: contact.instagramUrl, path: siInstagram.path },
+  {
+    name: 'LinkedIn',
+    href: contact.linkedinUrl,
+    path: 'M20.45 2H3.55A1.55 1.55 0 0 0 2 3.55v16.9A1.55 1.55 0 0 0 3.55 22h16.9A1.55 1.55 0 0 0 22 20.45V3.55A1.55 1.55 0 0 0 20.45 2ZM8 19H5V9h3v10ZM6.5 7.7a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4ZM19 19h-3v-5.1c0-1.3-.4-2.1-1.5-2.1-1.2 0-1.8.8-1.8 2.1V19h-3V9h3v1.3a3.3 3.3 0 0 1 2.8-1.6c2 0 3.5 1.2 3.5 4V19Z',
+  },
+  { name: 'WhatsApp', href: contact.whatsappUrl, path: siWhatsapp.path },
+  ];
+}
+
+export async function ServiceGrid() {
+  const [services, page] = await Promise.all([getEntries('service'), getSection('servicesPage')]);
   return (
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       {services.map((service) => (
@@ -13,14 +27,15 @@ export function ServiceGrid() {
           <span className="icon-tile"><Icon name={service.icon} /></span>
           <h3>{service.name}</h3>
           <p>{service.summary}</p>
-          <span className="card-link">Explore service <span aria-hidden="true">+</span></span>
+          <span className="card-link">{page.catalog.cardLink} <span aria-hidden="true">+</span></span>
         </Link>
       ))}
     </div>
   );
 }
 
-export function ProjectGrid({ linked = false }) {
+export async function ProjectGrid({ linked = false }) {
+  const featuredWork = await getEntries('project');
   return (
     <div className="featured-list" data-work-stack={linked ? '' : undefined}>
       {featuredWork.map(({ id, name, category, year, title, summary, image, tags }, index) => (
@@ -39,7 +54,8 @@ export function ProjectGrid({ linked = false }) {
   );
 }
 
-export function InsightGrid() {
+export async function InsightGrid() {
+  const insights = await getEntries('insight');
   return (
     <div className="insight-grid">
       {insights.map(({ slug, category, title, summary, image }) => (
@@ -54,55 +70,52 @@ export function InsightGrid() {
   );
 }
 
-export function PageHeading({ label, title, children }) {
-  return <section className="page-heading"><Image className="page-heading-image" src={publicPath('/hero-studio.webp')} alt="" fill preload sizes="100vw" /><div className="page-heading-shade" /><div className="page-heading-content"><div><p className="sb-label">{label}</p><h1>{title}</h1></div><div className="page-heading-action"><p className="lead">{children}</p><Link href="/contact" className="sb-pill">Start a project<span aria-hidden="true">↗</span></Link></div></div></section>;
+export async function PageHeading({ label, title, description, image, children }) {
+  const { actions, pageImage } = await getSection('settings');
+  return <section className="page-heading"><Image className="page-heading-image" src={publicPath(image || pageImage)} alt="" fill preload sizes="100vw" /><div className="page-heading-shade" /><div className="page-heading-content"><div><p className="sb-label">{label}</p><h1>{title}</h1></div><div className="page-heading-action"><p className="lead">{description ?? children}</p><Link href="/contact" className="sb-pill">{actions.startProject}<span aria-hidden="true">↗</span></Link></div></div></section>;
 }
 
-export function ContactBanner({ booking = false }) {
-  if (booking) {
-    return (
-      <section className="section booking-section">
-        <div className="shell booking-layout">
-          <div>
-            <p className="eyebrow">Start a project</p>
-            <h2>Let’s build what’s next.</h2>
-            <p className="booking-intro">Bring one idea or one stubborn workflow. In 45 minutes, we’ll talk through what it takes to build, what it costs to find out and whether AI belongs in it.</p>
-            <Link href="/contact" className="nav-action">Start a project<span aria-hidden="true">↗</span></Link>
-          </div>
-          <div className="booking-card">
-            <h3>Talk to our team</h3>
-            <p>Tell us what you’re building. We’ll help you work out the scope and the next step.</p>
-            <a href={whatsappUrl} className="text-link">Talk to our team on WhatsApp</a>
-          </div>
-        </div>
-      </section>
-    );
-  }
-
+export async function ContactBanner() {
+  const { actions, banner, contact } = await getSection('settings');
   return (
     <section className="contact-band">
       <div className="shell flex flex-wrap items-center justify-between gap-7">
-        <div><h2>Let’s build what’s next.</h2><p>Bring one idea or one stubborn workflow to a 45-minute conversation about scope, cost and where AI fits.</p></div>
-        <div className="hero-links"><Link href="/contact" className="nav-action">Start a project<span aria-hidden="true">↗</span></Link><a className="text-link" href={whatsappUrl}>Talk to our team</a></div>
+        <div><h2>{banner.title}</h2><p>{banner.description}</p></div>
+        <div className="hero-links"><Link href="/contact" className="nav-action">{actions.startProject}<span aria-hidden="true">↗</span></Link><a className="text-link" href={contact.whatsappUrl}>{actions.talkToTeam}</a></div>
       </div>
     </section>
   );
 }
 
-export function Footer() {
+export function Footer({ settings }) {
+  const { actions, banner, brand, contact, footer } = settings;
   return (
     <footer className="sb-footer">
       <div className="sb-booking sb-container">
-        <div><h2>Let’s build what’s next.</h2><Link href="/contact" className="sb-pill">Start a project<span aria-hidden="true">↗</span></Link></div>
-        <div className="sb-booking-card"><div className="sb-booking-avatars" aria-hidden="true"><span>GP</span>+<span>You</span></div><h3>Talk to our team</h3><p>Tell us what you’re building.</p><Link href="/contact">Start a conversation <span aria-hidden="true">↗</span></Link></div>
+        <div><h2>{banner.title}</h2><Link href="/contact" className="sb-pill">{actions.startProject}<span aria-hidden="true">↗</span></Link></div>
+        <div className="sb-booking-card"><div className="sb-booking-avatars" aria-hidden="true"><span>GP</span>+<span>You</span></div><h3>{actions.talkToTeam}</h3><p>{footer.conversationPrompt}</p><Link href="/contact">{footer.conversationLink} <span aria-hidden="true">↗</span></Link></div>
       </div>
       <div className="sb-footer-panel">
         <div className="sb-footer-main">
-          <div><Brand /><p>Building intelligent digital systems for ambitious businesses.</p></div>
-          <div><h3>Pages</h3><nav aria-label="Footer"><Link href="/">Home</Link><Link href="/about">About us</Link><Link href="/services">Services</Link><Link href="/work">Selected work</Link><Link href="/capabilities">Capabilities</Link><Link href="/insights">Insights</Link><Link href="/contact">Contact us</Link><Link href="/contact#estimate">Project estimate</Link></nav></div>
-          <div className="sb-footer-contact"><h3>Get in touch</h3><p><a href={`mailto:${contactEmail}`}>{contactEmail}</a></p><p><a href="tel:+9779810185998">{contactPhone}</a></p><p>Kathmandu, Nepal</p><div><a href="https://www.instagram.com/gorkhapulse">Instagram</a><a href="https://www.linkedin.com/company/gorkhapulse">LinkedIn</a><a href={whatsappUrl}>WhatsApp</a></div></div>
+          <div><Brand brand={brand} /><p>{footer.tagline}</p></div>
+          <div><h3>{footer.pagesTitle}</h3><nav aria-label="Footer"><Link href="/">{footer.links.home}</Link><Link href="/about">{footer.links.about}</Link><Link href="/services">{footer.links.services}</Link><Link href="/work">{footer.links.work}</Link><Link href="/capabilities">{footer.links.capabilities}</Link><Link href="/insights">{footer.links.insights}</Link><Link href="/contact">{footer.links.contact}</Link><Link href="/contact#estimate">{footer.links.estimate}</Link></nav></div>
+          <div className="sb-footer-contact">
+            <h3>{footer.contactTitle}</h3>
+            <p><a href={`mailto:${contact.email}`}>{contact.email}</a></p>
+            <p><a href={`tel:${contact.phoneLink}`}>{contact.phone}</a></p>
+            <p>{contact.location}</p>
+            <div className="sb-footer-socials">
+              {getSocialLinks(contact).map(({ name, href, path }) => (
+                <a href={href} key={name} aria-label={name}>
+                  <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d={path} />
+                  </svg>
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
-        <div className="sb-footer-bottom"><p>© 2026 GorkhaPulse Tech. All rights reserved.</p><p>Based in Nepal. Building globally.</p></div>
+        <div className="sb-footer-bottom"><p>{footer.copyright}</p><p>{footer.locationLine}</p></div>
       </div>
     </footer>
   );

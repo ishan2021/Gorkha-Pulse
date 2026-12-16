@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
-import { services } from '../content';
+import { services } from '../content.mjs';
 import Icon from './line-icon';
 
 const scrollSpeed = 34; // CSS pixels per second.
