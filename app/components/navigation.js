@@ -5,20 +5,19 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { publicPath } from '../public-path';
-import Icon from './line-icon';
 
 function buildNavigation(copy, audiences, featuredWork, services) {
   return [
-  { id: 'audiences', ...copy.solutions, overview: '/#who-we-build-for', items: audiences.map(({ id, name, visual }) => ({ href: `/#${id}`, label: name, icon: visual })) },
-  { id: 'industries', ...copy.industries, overview: '/work', items: featuredWork.map(({ id, category }) => ({ href: `/work#${id}`, label: category === 'Services' ? copy.industries.servicesLabel : category, icon: id })) },
-  { id: 'services', ...copy.services, overview: '/services', items: services.map(({ slug, name, icon }) => ({ href: `/services/${slug}`, label: name, icon })) },
+  { id: 'audiences', ...copy.solutions, overview: '/#who-we-build-for', items: audiences.map(({ id, name, summary }) => ({ href: `/#${id}`, label: name, summary })) },
+  { id: 'industries', ...copy.industries, overview: '/work', items: featuredWork.map(({ id, category, summary }) => ({ href: `/work#${id}`, label: category === 'Services' ? copy.industries.servicesLabel : category, summary })) },
+  { id: 'services', ...copy.services, overview: '/services', items: services.map(({ slug, name, summary }) => ({ href: `/services/${slug}`, label: name, summary })) },
   { id: 'company', ...copy.company, overview: '/about', items: [
-    { href: '/about', label: copy.company.about, icon: 'transformation' },
-    { href: '/#featured-work', label: copy.company.work, icon: 'software' },
-    { href: '/capabilities', label: copy.company.capabilities, icon: 'product' },
-    { href: '/contact#estimate', label: copy.company.estimate, icon: 'growth' },
-    { href: '/#faq', label: copy.company.faq, icon: 'help' },
-    { href: '/contact', label: copy.company.contact, icon: 'contact' },
+    { href: '/about', label: copy.company.about },
+    { href: '/#featured-work', label: copy.company.work },
+    { href: '/capabilities', label: copy.company.capabilities },
+    { href: '/contact#estimate', label: copy.company.estimate },
+    { href: '/#faq', label: copy.company.faq },
+    { href: '/contact', label: copy.company.contact },
   ] },
   { href: '/insights', label: copy.insights },
   ];
@@ -34,7 +33,7 @@ export function Brand({ brand }) {
 }
 
 export function Navigation({ settings, audiences, featuredWork, services }) {
-  const { actions, brand, contact: { whatsappUrl } } = settings;
+  const { actions, brand } = settings;
   const navigation = buildNavigation(settings.navigation, audiences, featuredWork, services);
   const pathname = usePathname().replace(/\/$/, '') || '/';
   const [open, setOpen] = useState(false);
@@ -49,7 +48,7 @@ export function Navigation({ settings, audiences, featuredWork, services }) {
   }
 
   useEffect(() => {
-    const desktop = window.matchMedia('(min-width: 1021px)');
+    const desktop = window.matchMedia('(min-width: 1024px)');
     desktop.addEventListener('change', closeNavigation);
     return () => desktop.removeEventListener('change', closeNavigation);
   }, []);
@@ -79,11 +78,11 @@ export function Navigation({ settings, audiences, featuredWork, services }) {
 
   return (
     <header ref={header} className="site-header">
-      <div className="shell header-inner">
-        <div className="header-brand"><Brand brand={brand} /></div>
-        <a className="mobile-whatsapp" href={whatsappUrl} aria-label="Chat on WhatsApp"><Icon name="chat" size={22} /></a>
-        <button ref={toggle} type="button" className="menu-toggle" aria-expanded={open} aria-controls="main-navigation" onClick={() => open ? closeNavigation() : setOpen(true)}>
-          {open ? actions.closeMenu : actions.menu} <span aria-hidden="true">{open ? '×' : '+'}</span>
+      <div className="header-inner">
+        <div className="header-brand" onClick={closeNavigation}><Brand brand={brand} /></div>
+        <button ref={toggle} type="button" className="menu-toggle" aria-label={open ? actions.closeMenu : actions.menu}
+          aria-expanded={open} aria-controls="main-navigation" onClick={() => open ? closeNavigation() : setOpen(true)}>
+          <span aria-hidden="true" />
         </button>
         <nav id="main-navigation" aria-label="Main navigation" className={open ? 'nav-links is-open' : 'nav-links'} data-lenis-prevent={open ? '' : undefined}>
           {navigation.map(({ id, href, label, title, intro, overview, overviewLabel, items }) => {
@@ -103,11 +102,11 @@ export function Navigation({ settings, audiences, featuredWork, services }) {
                   }
                 }}>
                 <button type="button" className="nav-label nav-trigger" ref={(element) => { triggers.current[id] = element; }}
-                  aria-expanded={expanded} aria-controls={`nav-${id}`} onClick={() => setActive(expanded ? null : id)}>
+                  aria-expanded={expanded} aria-controls={`nav-${id}`} onClick={(event) => setActive(expanded && (open || event.detail === 0) ? null : id)}>
                   {label}<span className="nav-chevron" aria-hidden="true" />
                 </button>
                 <div id={`nav-${id}`} className="nav-dropdown" inert={!expanded} data-lenis-prevent>
-                  <div className="shell nav-dropdown-panel">
+                  <div className="nav-dropdown-panel">
                     <div className="nav-intro">
                       <p className="nav-intro-title">{title}</p>
                       <p>{intro}</p>
@@ -118,8 +117,8 @@ export function Navigation({ settings, audiences, featuredWork, services }) {
                         const ItemLink = id === 'audiences' ? 'a' : Link;
                         return (
                           <ItemLink key={item.href} href={id === 'audiences' ? publicPath(item.href) : item.href} aria-current={pathname === item.href ? 'page' : undefined} onClick={closeNavigation}>
-                            <span className="nav-icon"><Icon name={item.icon} size={19} /></span>
                             <span>{item.label}</span>
+                            {item.summary && <small>{item.summary}</small>}
                           </ItemLink>
                         );
                       })}
@@ -129,9 +128,9 @@ export function Navigation({ settings, audiences, featuredWork, services }) {
               </div>
             );
           })}
-          <Link href="/contact" className="button button-small nav-mobile-contact" onClick={closeNavigation}>{actions.startProject}</Link>
+          <Link href="/contact" className="nav-contact nav-mobile-contact" onClick={closeNavigation}>{actions.startProject}<span aria-hidden="true">↗</span></Link>
         </nav>
-        <Link href="/contact" className="nav-contact nav-action" onClick={closeNavigation}>{actions.contact}<span aria-hidden="true">↗</span></Link>
+        <Link href="/contact" className="nav-contact" onClick={closeNavigation}>{actions.contact}<span aria-hidden="true">↗</span></Link>
       </div>
     </header>
   );

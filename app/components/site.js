@@ -4,6 +4,7 @@ import { siInstagram, siWhatsapp } from 'simple-icons';
 import { getEntries, getSection } from '../cms';
 import { publicPath } from '../public-path';
 import { Brand } from './navigation';
+import FooterWordmark from './footer-wordmark';
 import Icon from './line-icon';
 
 function getSocialLinks(contact) {
@@ -87,23 +88,55 @@ export async function ContactBanner() {
   );
 }
 
-export function Footer({ settings }) {
-  const { actions, banner, brand, contact, footer } = settings;
+export function Footer({ settings, services, projects, audiences }) {
+  const { actions, banner, brand, contact, footer, navigation } = settings;
+  const { links } = footer;
   return (
     <footer className="sb-footer">
       <div className="sb-booking sb-container">
         <div><h2>{banner.title}</h2><Link href="/contact" className="sb-pill">{actions.startProject}<span aria-hidden="true">↗</span></Link></div>
         <div className="sb-booking-card"><div className="sb-booking-avatars" aria-hidden="true"><span>GP</span>+<span>You</span></div><h3>{actions.talkToTeam}</h3><p>{footer.conversationPrompt}</p><Link href="/contact">{footer.conversationLink} <span aria-hidden="true">↗</span></Link></div>
       </div>
-      <div className="sb-footer-panel">
-        <div className="sb-footer-main">
-          <div><Brand brand={brand} /><p>{footer.tagline}</p></div>
-          <div><h3>{footer.pagesTitle}</h3><nav aria-label="Footer"><Link href="/">{footer.links.home}</Link><Link href="/about">{footer.links.about}</Link><Link href="/services">{footer.links.services}</Link><Link href="/work">{footer.links.work}</Link><Link href="/capabilities">{footer.links.capabilities}</Link><Link href="/insights">{footer.links.insights}</Link><Link href="/contact">{footer.links.contact}</Link><Link href="/contact#estimate">{footer.links.estimate}</Link></nav></div>
-          <div className="sb-footer-contact">
-            <h3>{footer.contactTitle}</h3>
-            <p><a href={`mailto:${contact.email}`}>{contact.email}</a></p>
-            <p><a href={`tel:${contact.phoneLink}`}>{contact.phone}</a></p>
+      <div className="sb-footer-panel sb-container">
+        <nav className="sb-footer-main" aria-label="Footer">
+          <div>
+            <h3>{links.services}</h3>
+            {services.slice(0, 4).map(({ slug, name }) => (
+              <Link key={slug} href={`/services/${slug}`}>{name}</Link>
+            ))}
+            <Link className="sb-footer-more" href="/services">{navigation.services.overviewLabel} ↗</Link>
+          </div>
+          <div>
+            <h3>{navigation.solutions.label}</h3>
+            {audiences.map(({ id, name }) => (
+              <a key={id} href={publicPath(`/#${id}`)}>{name}</a>
+            ))}
+            <Link href="/capabilities">{links.capabilities}</Link>
+          </div>
+          <div>
+            <h3>{links.work}</h3>
+            {projects.map(({ id, name }) => <Link key={id} href={`/work#${id}`}>{name}</Link>)}
+            <Link className="sb-footer-more" href="/work">{navigation.industries.overviewLabel} ↗</Link>
+          </div>
+          <div>
+            <h3>{navigation.company.label}</h3>
+            <Link href="/">{links.home}</Link>
+            <Link href="/about">{links.about}</Link>
+            <Link href="/insights">{links.insights}</Link>
+            <Link href="/contact#estimate">{links.estimate}</Link>
+            <Link href="/contact">{links.contact}</Link>
+          </div>
+        </nav>
+        <div className="sb-footer-contact">
+          <div>
+            <Brand brand={brand} />
+            <p>{footer.tagline}</p>
             <p>{contact.location}</p>
+          </div>
+          <div>
+            <h3>{footer.contactTitle}</h3>
+            <a href={`mailto:${contact.email}`}>{contact.email}</a>
+            <a href={`tel:${contact.phoneLink}`}>{contact.phone}</a>
             <div className="sb-footer-socials">
               {getSocialLinks(contact).map(({ name, href, path }) => (
                 <a href={href} key={name} aria-label={name}>
@@ -116,6 +149,7 @@ export function Footer({ settings }) {
           </div>
         </div>
         <div className="sb-footer-bottom"><p>{footer.copyright}</p><p>{footer.locationLine}</p></div>
+        <FooterWordmark name={brand.name} />
       </div>
     </footer>
   );

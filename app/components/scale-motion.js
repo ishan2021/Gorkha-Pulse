@@ -12,7 +12,7 @@ export default function ScaleMotion({ children }) {
     const media = gsap.matchMedia(root);
     media.add('(prefers-reduced-motion: no-preference)', () => {
       const el = root.current;
-      const hero = gsap.timeline({ scrollTrigger: { trigger: '.sb-opening', start: 'top top+=66', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true } });
+      const hero = gsap.timeline({ scrollTrigger: { trigger: '.sb-opening', start: () => 'top top+=' + document.querySelector('.site-header').offsetHeight, end: 'bottom bottom', scrub: true, invalidateOnRefresh: true } });
       hero.to('.sb-hero-frame', { clipPath: 'inset(0px round 0px)', ease: 'none', duration: .28 }, 0).to('.sb-hero-copy', { opacity: 0, ease: 'none', duration: .2 }, 0).to('.sb-hero-shade', { backgroundColor: '#171617', ease: 'none', duration: .28 }, 0).fromTo('.sb-problem', { opacity: 0 }, { opacity: 1, duration: .2, ease: 'none' }, .08).to('.sb-statement h2 span', { color: '#f9fafb', stagger: .38 / el.querySelectorAll('.sb-statement h2 span').length, duration: .04, ease: 'none' }, .32).from('.sb-problem-points', { opacity: 0, y: 18, duration: .12 }, .72).to({}, { duration: .16 });
       const cards = [...el.querySelectorAll('.sb-audience-card')];
       const desktop = gsap.matchMedia();

@@ -31,7 +31,7 @@ export default async function RootLayout({ children }) {
         <a className="skip-link" href="#content">{settings.actions.skipLink}</a>
         <Navigation settings={settings} audiences={home.audience.cards} services={services} featuredWork={projects} />
         <main id="content">{children}</main>
-        <Footer settings={settings} />
+        <Footer settings={settings} services={services} projects={projects} audiences={home.audience.cards} />
       </body>
     </html>
   );

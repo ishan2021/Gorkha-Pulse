@@ -14,7 +14,7 @@ export default function SmoothScroll() {
       const lenis = new Lenis({
         lerp: 0.075,
         wheelMultiplier: 0.9,
-        anchors: { offset: -86 },
+        anchors: { offset: -94 },
         stopInertiaOnNavigate: true,
       });
       const update = (time) => lenis.raf(time * 1000);
